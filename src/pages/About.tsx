@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { CheckCircle2, Download } from 'lucide-react';
+import { Award, CheckCircle2, Download } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { CardContent } from '../components/ui/card';
 import GlassCard from '../components/GlassCard';
@@ -12,22 +12,29 @@ type TimelineItem = {
   title: string;
   organization: string;
   description: string;
+  highlights?: string[];
   logo: string;
 };
 
 const timeline: TimelineItem[] = [
   {
-    year: 'June 2026 – Present',
-    title: 'Software Engineering Intern',
+    year: 'June 2026 – December 2026',
+    title: 'Intern Software Engineer',
     organization: 'CeylonX Corporation',
-    description: 'Working on real‑world full‑stack features as part of the engineering team, applying and growing my skills in a professional setting.',
+    description: 'Six‑month internship building and maintaining enterprise and web applications: Sparkle ERP, the CeylonX website, Launchpad and Abans EV.',
+    highlights: [
+      'Developed and maintained REST APIs for frontend–backend integration',
+      'Investigated and resolved defects across frontend and backend components',
+      'Implemented UI fixes and refinements in React and Next.js',
+      'Reviewed and optimized MySQL queries to improve data retrieval performance',
+    ],
     logo: logoCeylonX,
   },
   {
-    year: '2023 – Present',
-    title: 'B.Sc. in Software Engineering',
+    year: 'Nov 2023 – Present',
+    title: 'BSc (Hons) in IT, Specializing in Software Engineering',
     organization: 'Sri Lanka Institute of Information Technology (SLIIT)',
-    description: 'Undergraduate studies focused on software architecture, algorithms, and full‑stack development.',
+    description: "CGPA: 3.50 / 4.00 · Dean's List Award. Undergraduate studies focused on software architecture, algorithms, and full‑stack development.",
     logo: logoSliit,
   },
   {
@@ -37,6 +44,12 @@ const timeline: TimelineItem[] = [
     description: 'Completed secondary education with an emphasis on mathematics and computing fundamentals.',
     logo: logoServatius,
   },
+];
+
+const certifications = [
+  { name: 'Introduction to Amazon Q Developer', issuer: 'AWS' },
+  { name: 'Python for Beginners', issuer: 'University of Moratuwa' },
+  { name: 'AI/ML Engineer', issuer: 'SLIIT' },
 ];
 
 const metrics = [
@@ -62,7 +75,7 @@ export default function About() {
             Passionate software engineer dedicated to building elegant solutions that make a difference.
           </p>
           <div className="mt-6">
-            <a href="/resume.pdf" download>
+            <a href="/resume.pdf" download="Kirulu Hettige CV.pdf">
               <Button
                 variant="outline"
                 className="border-2 border-blue-500 dark:border-blue-400 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20"
@@ -84,17 +97,18 @@ export default function About() {
             <CardContent className="p-8">
               <div className="prose prose-lg dark:prose-invert max-w-none">
                 <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                  I'm <strong>Kirulu Chamika</strong>, an undergraduate <strong>Software Engineering student @ SLIIT</strong> with a passion for
-                  full‑stack development, UI design, and problem solving. I love crafting clean, scalable apps and delightful user experiences.
+                  I'm <strong>Kirulu Chamika</strong>, a <strong>Software Engineering undergraduate @ SLIIT</strong> (CGPA 3.50/4.00, Dean's List)
+                  with six months of industry experience as an Intern Software Engineer at <strong>CeylonX</strong>. I enjoy full‑stack development,
+                  clean and scalable APIs, and thoughtful user experiences, and I'm currently looking for an <strong>Associate Software Engineer</strong> role.
                 </p>
                 <ul className="grid sm:grid-cols-2 gap-2 mt-6 list-none p-0">
-                  {[ 
-                    'Exploring full‑stack development using modern tools & frameworks',
-                    'Currently working with React, Node.js, Spring Boot, and Next.js',
-                    'Skilled in Web + Mobile UI/UX Design',
-                    'Learning & building with Java Servlets, MySQL Workbench, and MongoDB',
-                    'Languages: PHP, HTML, CSS, JavaScript, C, C++, Java',
-                    'Practicing problem solving, DSA, and contributing to Open Source'
+                  {[
+                    'Full‑stack development with React, Next.js, Node.js and Spring Boot',
+                    'REST API implementation, debugging and MySQL query optimization',
+                    'Mobile development with React Native, Expo and Kotlin',
+                    'Microservices, Docker, Docker Compose and Nginx',
+                    'Languages: Java, TypeScript, JavaScript, Python, SQL, Kotlin',
+                    'Testing exposure with Playwright, Vitest and Supertest'
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-gray-700 dark:text-gray-300">
                       <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-1" />
@@ -179,11 +193,11 @@ export default function About() {
 
                     <GlassCard className="hover:shadow-xl transition-shadow">
                       <CardContent className="p-6">
-                        <div className="flex items-start justify-between mb-2">
+                        <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
                           <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                             {item.title}
                           </h3>
-                          <span className="text-sm font-semibold px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 text-white">
+                          <span className="text-sm font-semibold px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 text-white whitespace-nowrap">
                             {item.year}
                           </span>
                         </div>
@@ -193,12 +207,43 @@ export default function About() {
                         <p className="text-gray-600 dark:text-gray-400">
                           {item.description}
                         </p>
+                        {item.highlights && (
+                          <ul className="mt-3 space-y-1.5 list-disc pl-5 text-sm text-gray-600 dark:text-gray-400 marker:text-blue-500">
+                            {item.highlights.map((h) => (
+                              <li key={h}>{h}</li>
+                            ))}
+                          </ul>
+                        )}
                       </CardContent>
                     </GlassCard>
                   </motion.div>
                 );
               })}
             </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7 }}
+          className="mt-16"
+        >
+          <h2 className="text-3xl font-bold text-center mb-8 text-gray-900 dark:text-white">
+            Certifications
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {certifications.map((cert) => (
+              <GlassCard key={cert.name} className="hover:shadow-lg transition-shadow">
+                <CardContent className="p-6 flex items-start gap-4">
+                  <Award className="w-8 h-8 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+                  <div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white">{cert.name}</h3>
+                    <p className="text-sm text-blue-600 dark:text-blue-400">{cert.issuer}</p>
+                  </div>
+                </CardContent>
+              </GlassCard>
+            ))}
           </div>
         </motion.div>
       </div>
