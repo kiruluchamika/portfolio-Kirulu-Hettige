@@ -75,27 +75,41 @@ export default function Home() {
   ];
 
   const stats = [
-    { label: 'Years of Experience', value: '2+', icon: Code2 },
+    { label: 'Months Industry Experience', value: '6', icon: Briefcase },
     { label: 'Projects Completed', value: '15+', icon: GitBranch },
     { label: 'Technologies Mastered', value: '20+', icon: Server },
     { label: 'GitHub Contributions', value: '500+', icon: Github },
   ];
 
-  const experience = [
+  const experience: Array<{
+    type: 'work' | 'education';
+    title: string;
+    organization: string;
+    period: string;
+    description: string;
+    highlights?: string[];
+    logo: string;
+  }> = [
     {
       type: 'work',
-      title: 'Software Engineering Intern',
+      title: 'Intern Software Engineer',
       organization: 'CeylonX Corporation',
-      period: 'June 2026 - Present',
-      description: 'Working on real-world full-stack features as part of the engineering team, applying and growing my skills in a professional setting.',
+      period: 'June 2026 – December 2026',
+      description: 'Six-month internship building and maintaining enterprise and web applications: Sparkle ERP, the CeylonX website, Launchpad and Abans EV.',
+      highlights: [
+        'Developed and maintained REST APIs for frontend–backend integration',
+        'Investigated and resolved defects across frontend and backend components',
+        'Implemented UI fixes and refinements in React and Next.js',
+        'Reviewed and optimized MySQL queries to improve data retrieval performance',
+      ],
       logo: logoCeylonX,
     },
     {
       type: 'education',
-      title: 'B.Sc. in Software Engineering',
+      title: 'BSc (Hons) in IT, Specializing in Software Engineering',
       organization: 'Sri Lanka Institute of Information Technology (SLIIT)',
-      period: '2022 - Present',
-      description: 'GPA: 3.7/4.0 - Focused on software architecture, algorithms, and full-stack development.',
+      period: 'Nov 2023 – Present',
+      description: "CGPA: 3.50 / 4.00 · Dean's List Award. Focused on software architecture, algorithms, and full-stack development.",
       logo: logoSliit,
     },
     {
@@ -432,13 +446,13 @@ export default function Home() {
                 </CardHeader>
                 <CardContent className="text-gray-700 dark:text-gray-300 space-y-4">
                   <p>
-                    Currently pursuing a Bachelor's degree in Software Engineering with a strong focus on 
-                    full-stack development, system design, and software architecture principles.
+                    Software Engineering undergraduate at SLIIT (CGPA 3.50/4.00, Dean's List) with six months of
+                    industry experience as an Intern Software Engineer at CeylonX.
                   </p>
                   <p>
-                    Experienced in building scalable web applications using the MERN stack (MongoDB, Express.js, 
-                    React, Node.js) and Spring Boot framework. Strong understanding of RESTful API design, 
-                    database optimization, and modern DevOps practices.
+                    Experienced in full-stack development with React, Next.js, Node.js and Spring Boot, including
+                    REST API implementation, debugging, UI enhancements and MySQL query optimization, with practical
+                    exposure to microservices, mobile development, containerization and software testing.
                   </p>
                   <p>
                     Passionate about clean code, design patterns, and staying updated with the latest 
@@ -700,6 +714,13 @@ export default function Home() {
                     </CardHeader>
                     <CardContent>
                       <p className="text-gray-700 dark:text-gray-300">{item.description}</p>
+                      {item.highlights && (
+                        <ul className="mt-3 space-y-1.5 list-disc pl-5 text-sm text-gray-600 dark:text-gray-400 marker:text-blue-500">
+                          {item.highlights.map((h) => (
+                            <li key={h}>{h}</li>
+                          ))}
+                        </ul>
+                      )}
                     </CardContent>
                   </GlassCard>
                 </motion.div>

@@ -33,9 +33,9 @@ const projects: Project[] = [
     id: 1,
     title: 'Golden Grain Mill',
     description:
-      'Full‑stack system for paddy supply and rice sales with role‑based dashboards, notifications, analytics, and Stripe test payments.',
+      'Led a team project digitizing Sri Lanka’s rice and paddy supply chain: role‑based access, catalog and inventory, checkout, invoices, analytics, and IoT‑assisted paddy moisture testing.',
     category: 'Web',
-    tags: ['React', 'TypeScript', 'Spring Boot', 'MySQL', 'Stripe'],
+    tags: ['React', 'TypeScript', 'Spring Boot', 'MySQL', 'Hibernate', 'JWT', 'Stripe'],
     progress: 100,
     image: imgGgm,
     github: 'https://github.com/kiruluchamika/Golden-Grain-Mill-ITP-Project',
@@ -110,9 +110,9 @@ const projects: Project[] = [
     id: 10,
     title: 'Clinexa – Healthcare Microservices',
     description:
-      'Dockerized microservices healthcare platform with a Spring Boot JWT auth service, React frontend, MySQL, and Nginx reverse proxy.',
+      'Healthcare platform built from independent auth, patient and appointment services, with JWT role‑based access for patients and doctors, Docker Compose, and an Nginx reverse proxy.',
     category: 'Web',
-    tags: ['React', 'TypeScript', 'Spring Boot', 'Docker', 'MySQL', 'JWT'],
+    tags: ['Java', 'Spring Boot', 'React', 'MySQL', 'Docker', 'Nginx', 'JWT', 'Stripe'],
     progress: 100,
     image: imgClinexa,
     github: 'https://github.com/kiruluchamika/Smart-Healthcare-Microservices-Y3S1_DS',
@@ -121,14 +121,25 @@ const projects: Project[] = [
     id: 11,
     title: 'Bazaaro – Hyperlocal Marketplace',
     description:
-      'Full-stack marketplace for buying products and booking local services, with Stripe payments, OTP-verified delivery, and real-time notifications.',
+      'Location‑based marketplace for products and service bookings, with OTP‑assisted auth, Stripe payments, real‑time notifications, Swagger API docs, and admin moderation.',
     category: 'Web',
-    tags: ['React', 'Node.js', 'TypeScript', 'MongoDB', 'Stripe', 'Socket.IO'],
+    tags: ['Node.js', 'Express', 'TypeScript', 'MongoDB', 'React', 'Stripe', 'Twilio', 'Socket.IO'],
     progress: 100,
     image: imgBazaaro,
     github: 'https://github.com/kiruluchamika/Hyperlocal-Marketplace-for-Products-Services-Project',
   },
   // Mobile apps
+  {
+    id: 12,
+    title: 'WorkNest – Community Gig Marketplace',
+    description:
+      'Cross‑platform mobile app connecting local businesses with young job seekers for part‑time, temporary and freelance work: gig discovery, applications, and community trust workflows.',
+    category: 'Mobile',
+    tags: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Prisma'],
+    progress: 100,
+    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1200&auto=format&fit=crop',
+    github: 'https://github.com/kiruluchamika/WorkNest_UEE_SPM_Project',
+  },
   {
     id: 8,
     title: 'Golden Grain Go (Mobile)',

@@ -16,6 +16,22 @@ type User = {
   following: number;
 };
 
+const iconGroups = [
+  { title: 'Languages', icons: 'java,ts,js,py,kotlin' },
+  { title: 'Frontend & Mobile', icons: 'react,nextjs,vite,tailwind,figma,androidstudio' },
+  { title: 'Backend & APIs', icons: 'nodejs,express,spring,hibernate,prisma' },
+  { title: 'Databases', icons: 'mysql,postgres,mongodb' },
+  { title: 'DevOps & Tools', icons: 'docker,nginx,git,github,linux,postman' },
+];
+
+const textGroups = [
+  { title: 'Mobile & State', items: ['React Native', 'Expo', 'Zustand'] },
+  { title: 'Architecture & Security', items: ['Microservices', 'MVC', 'OOP', 'JWT', 'RBAC', 'OAuth', 'Zod'] },
+  { title: 'Integrations & Data', items: ['Stripe', 'Socket.IO', 'Swagger / OpenAPI', 'REST APIs', 'JPA', 'Mongoose', 'SQL'] },
+  { title: 'Testing (exposure)', items: ['Playwright', 'Vitest', 'Supertest'] },
+  { title: 'Foundational Knowledge', items: ['Kubernetes', 'CI/CD', 'AWS', 'Azure'] },
+];
+
 export default function Skills() {
   const username = 'kiruluchamika';
   const [user, setUser] = useState<User | null>(null);
@@ -81,78 +97,61 @@ export default function Skills() {
           </p>
         </motion.div>
 
-        {/* Skills from skillicons.dev (real stack) */}
+        {/* Skills from skillicons.dev, grouped as on the CV */}
         <div className="space-y-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white flex items-center">
-              <div className="w-1 h-8 bg-gradient-to-b from-blue-600 to-cyan-600 mr-4 rounded-full" />
-              Languages
-            </h2>
-            <GlassCard className="relative overflow-hidden rounded-2xl liquid-glass liquid-glass-hover">
-              <CardContent className="p-6 flex justify-center">
-                <motion.div
-                  className="animate-breathe"
-                  animate={{ scale: [1, 1.03, 1], filter: ["brightness(1)", "brightness(1.08)", "brightness(1)"] }}
-                  transition={{ duration: 7, repeat: Infinity }}
-                >
-                  <img
-                    src="https://skillicons.dev/icons?i=c,cpp,java,php,js,ts,html,css&perline=16"
-                    alt="Languages"
-                    className="max-w-full h-auto drop-shadow-[0_4px_24px_rgba(59,130,246,0.25)]"
-                  />
-                </motion.div>
-              </CardContent>
-              <div className="pointer-events-none absolute -inset-px rounded-2xl ring-1 ring-white/10" />
-            </GlassCard>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white flex items-center">
-              <div className="w-1 h-8 bg-gradient-to-b from-blue-600 to-cyan-600 mr-4 rounded-full" />
-              Frontend / UI
-            </h2>
-            <GlassCard className="relative overflow-hidden rounded-2xl liquid-glass liquid-glass-hover">
-              <CardContent className="p-6 flex justify-center">
-                <motion.div
-                  className="animate-breathe"
-                  animate={{ scale: [1, 1.04, 1], y: [0, -2, 0] }}
-                  transition={{ duration: 6.5, repeat: Infinity, delay: 0.5 }}
-                  whileHover={{ scale: 1.02 }}
-                >
-                  <img
-                    src="https://skillicons.dev/icons?i=react,nextjs,tailwind,figma,vite&perline=16"
-                    alt="Frontend"
-                    className="max-w-full h-auto drop-shadow-[0_6px_28px_rgba(99,102,241,0.25)]"
-                  />
-                </motion.div>
-              </CardContent>
-              <div className="pointer-events-none absolute -inset-px rounded-2xl ring-1 ring-white/10" />
-            </GlassCard>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white flex items-center">
-              <div className="w-1 h-8 bg-gradient-to-b from-blue-600 to-cyan-600 mr-4 rounded-full" />
-              Backend / DevOps
-            </h2>
-            <GlassCard className="relative overflow-hidden rounded-2xl liquid-glass liquid-glass-hover">
-              <CardContent className="p-6 flex justify-center">
-                <motion.div
-                  className="animate-breathe"
-                  animate={{ scale: [1, 1.035, 1], filter: ["saturate(1)", "saturate(1.1)", "saturate(1)"] }}
-                  transition={{ duration: 7.5, repeat: Infinity, delay: 1 }}
-                >
-                  <img
-                    src="https://skillicons.dev/icons?i=nodejs,express,spring,mysql,mongodb,postman,git,github,androidstudio&perline=16"
-                    alt="Backend"
-                    className="max-w-full h-auto drop-shadow-[0_6px_28px_rgba(16,185,129,0.22)]"
-                  />
-                </motion.div>
-              </CardContent>
-              <div className="pointer-events-none absolute -inset-px rounded-2xl ring-1 ring-white/10" />
-            </GlassCard>
-          </motion.div>
+          {iconGroups.map((group, index) => (
+            <motion.div key={group.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white flex items-center">
+                <div className="w-1 h-8 bg-gradient-to-b from-blue-600 to-cyan-600 mr-4 rounded-full" />
+                {group.title}
+              </h2>
+              <GlassCard className="relative overflow-hidden rounded-2xl liquid-glass liquid-glass-hover">
+                <CardContent className="p-6 flex justify-center">
+                  <motion.div
+                    className="animate-breathe"
+                    animate={{ scale: [1, 1.035, 1] }}
+                    transition={{ duration: 6.5 + (index % 3) * 0.5, repeat: Infinity, delay: (index % 3) * 0.5 }}
+                  >
+                    <img
+                      src={`https://skillicons.dev/icons?i=${group.icons}&perline=16`}
+                      alt={group.title}
+                      className="max-w-full h-auto drop-shadow-[0_6px_28px_rgba(59,130,246,0.25)]"
+                    />
+                  </motion.div>
+                </CardContent>
+                <div className="pointer-events-none absolute -inset-px rounded-2xl ring-1 ring-white/10" />
+              </GlassCard>
+            </motion.div>
+          ))}
         </div>
+
+        {/* CV skills without icons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-12"
+        >
+          <GlassCard className="liquid-glass liquid-glass-hover">
+            <CardHeader>
+              <CardTitle className="text-xl">Architecture, Integrations & More</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-5">
+              {textGroups.map((group) => (
+                <div key={group.title}>
+                  <h4 className="text-sm font-semibold mb-2 text-gray-900 dark:text-white">{group.title}</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span key={item} className="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </CardContent>
+          </GlassCard>
+        </motion.div>
 
         {/* GitHub-derived quick insights */}
         <motion.div
